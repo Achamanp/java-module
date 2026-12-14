@@ -1,0 +1,602 @@
+function authService(store, $location,$rootScope) {
+    let service = this,
+            currentUser = null,
+            authToken = null,
+            userAccess = null,
+            mkrCkrEnb = null,
+            bankKey = null;
+    		let uniqueId = null;
+            let isAdmin=null;
+            let bulkCount=null;
+            let areaId=null;
+            let areaNm=null;
+    service.getRandonNumber = function(min, max, onlyint){
+	    const randomBuffer = new Uint32Array(1);
+	    let retNum = 0;
+	    window.crypto.getRandomValues(randomBuffer);
+	    let randomNumber = randomBuffer[0] / (0xffffffff + 1);
+	    min = Math.ceil(min);
+	    max = Math.floor(max);
+	    if(onlyint){
+	    	retNum =  Math.floor(randomNumber * (max - min + 1)) + min;
+	    } else {
+	    	retNum = randomNumber * (max - min + 1) + min;
+	    }
+	    return retNum;
+	}       
+    service.setWinName = function() {
+    	uniqueId = service.getRandonNumber(0,1,false) * 900000 + 1000000;
+    	window.name = uniqueId;
+        store.set('sessionUniqueId', uniqueId);
+        return uniqueId;
+    };    
+    service.setCurrentUser = function(user) {
+        currentUser = user;
+        store.set('userId', user);
+        return currentUser;
+    };
+    service.setmkrchkrcount = function(count) {
+        store.set('makerCheckerCount', count);
+        return count;
+    };
+    service.setlanguage = function(language) {
+        store.set('language', language);
+        return language;
+    };
+    service.setisAdmin = function(isadmin) {
+        isAdmin = isadmin;
+        store.set('isAdmin', isadmin);
+        return isAdmin;
+    };
+    service.setAreaId = function(value) {
+        areaId = value;
+        store.set('areaId', value);
+        return areaId;
+    };
+    service.setAreaNm = function(value) {
+        areaNm = value;
+        store.set('areaNm', value);
+        return areaNm;
+    };
+    service.getAreaId = function() {
+        let areaId= store.get('areaId');
+        return areaId;
+    };
+    service.getAreaNm = function() {
+        let areaNm= store.get('areaNm');
+        return areaNm;
+    };
+    service.getUsrTblId = function() {
+        let usrTblId= store.get('usrTblId');
+        return usrTblId;
+    };
+    service.setUsrTblId = function(usrId) {
+    	let usrTblId = usrId;
+        store.set('usrTblId', usrTblId);
+        return usrTblId;
+    };
+    service.setbankKey = function(bankkey) {
+        store.set('bankKey', bankkey);
+        store.set('bankId', bankkey);
+        return bankKey;
+    };
+    service.setAuthToken = function(token) {
+        let authToken = token;
+        store.set('authToken', token);
+        return authToken;
+    };
+    service.setParentAppId = function(parentAppId) {
+        let ParentAppId= parentAppId;
+        store.set('parentAppId', ParentAppId);
+        return ParentAppId;
+    };
+    service.setBankIndx = function(bankIndx) {
+        let BankIndx= bankIndx;
+        store.set('bankIndx', BankIndx);
+        return BankIndx;
+    };
+    service.setFilterappend = function(appendfiltervalue,appendFiltername) {
+        let appendFilterValue= appendfiltervalue;
+        store.set(appendFiltername, appendFilterValue);
+        return appendFilterValue;
+    };
+    service.settoggleButtonTime = function() {
+    	let d= new Date();
+        store.set('toggleButtonTime', d);
+        return d;
+    }
+    service.gettoggleButtonTime = function() {
+        let toogleButtonTime= store.get('toggleButtonTime');
+        return toogleButtonTime;
+    };
+    service.getFilterappend = function(appendfiltername) {
+        let appendfiltername1= store.get(appendfiltername);
+        return appendfiltername1;
+    };
+    service.getParentAppId = function() {
+        let parentAppId= store.get('parentAppId');
+        return parentAppId;
+    };
+    service.getBankIndx = function() {
+        let bankIndx= store.get('bankIndx');
+        return bankIndx;
+    };
+    service.setBulkCount = function(bCount) {
+    	bulkCount = bCount;
+        store.set('bulkCount', bCount);
+        return bulkCount;
+    };  
+    service.getBulkCount = function() {
+        let bulkCount= store.get('bulkCount');
+        return bulkCount;
+    };
+    service.getWorkingHrsTo = function() {
+        let workingHrsTo= store.get('workingHrsTo');
+        return workingHrsTo;
+    };
+    service.setWorkingHrsTo = function(workHrsTo) {
+    	let workingHrsTo = workHrsTo;
+        store.set('workingHrsTo', workHrsTo);
+        return workingHrsTo;
+    };
+    service.getWorkingHrsFrom = function() {
+        let workingHrsFrom= store.get('workingHrsFrom');
+        return workingHrsFrom;
+    };
+    service.setWorkingHrsFrom = function(workHrsFrom) {
+    	let workingHrsFrom = workHrsFrom;
+        store.set('workingHrsFrom', workHrsFrom);
+        return workingHrsFrom;
+    };
+    service.setParentAppCd = function(parentAppCd) {
+        store.set('parentAppCd', parentAppCd);
+        return parentAppCd;
+    };
+    service.getParentAppCd = function() {
+        let parentAppCd= store.get('parentAppCd');
+        return parentAppCd;
+    };
+    service.setBankAppId = function(bankAppId) {
+        store.set('bankId', bankAppId);
+        return bankAppId;
+    };
+    service.getBankId = function() {
+        let bankId= store.get('bankId');
+        return bankId;
+    };
+    service.getbankKey = function() {
+        let bankKey2= store.get('bankKey');
+        return bankKey2;
+    };
+    service.getBankName = function() {
+        let bankName= store.get('bankName');
+        return bankName;
+    };
+    service.getBankCount = function() {
+        let bankCount= store.get('bankCount');
+        return bankCount;
+    };
+   service.getmkrchkrcount = function() {
+       let count= store.get('makerCheckerCount');
+       return count;
+    };
+    service.getlanguage = function() {
+        let language= store.get('language');
+        return language;
+     };
+      service.setLdapAuth = function(ldapAuth) {
+          store.set('ldapAuth', ldapAuth);
+          return ldapAuth;
+      };
+      service.getLdapAuth = function() {
+          let ldapAuth= store.get('ldapAuth');
+          return ldapAuth;
+       };
+       service.removeLdapAuth = function() {
+           let ldapAuth= store.remove('ldapAuth');
+           return ldapAuth;
+       };
+    service.getCurrentUser = function() {
+        if (!currentUser) {
+            currentUser = store.get('userId');
+        }
+        return currentUser;
+    };
+    service.getisAdmin = function() {
+            isAdmin = store.get('isAdmin');
+        return isAdmin;
+    };
+    service.getAuthToken = function() {
+            authToken = store.get('authToken');
+        return authToken;
+    };
+    service.getuserAccess = function() {
+            userAccess = store.get('access');
+        return userAccess;
+    };
+    service.getmkrCkrEnb = function() {
+    	mkrCkrEnb = store.get('isMkrCkrEnb');
+    return mkrCkrEnb;
+};
+service.setRecordTotal = function(recordTotal) {
+    store.set('recordTotal', recordTotal);
+    return recordTotal;
+};
+service.getRecordTotal = function() {
+	let recordTotal = store.get('recordTotal');
+	return recordTotal;
+};
+service.getSessionUniqueId = function() {
+    	return store.get('sessionUniqueId');
+};
+    service.removeCurrentUser = function() {
+        if (currentUser) {
+            currentUser = store.remove('userId');
+            currentUser = store.remove('access');
+            currentUser = store.remove('isMkrCkrEnb');
+            currentUser = store.remove('authToken');
+            currentUser = store.remove('parentAppId');
+            currentUser = store.remove('bankIndx');
+            currentUser = store.remove('bankId');
+            currentUser = store.remove('bnkKey');
+            currentUser = store.remove('isAdmin');
+            currentUser = store.remove('makerCheckerCount');
+            currentUser = store.remove('lastLoginTime');
+            currentUser = store.remove('parentAppCd');
+            currentUser = store.remove('bankAllow');
+            currentUser = store.remove('workingHrsTo');
+            currentUser = store.remove('workingHrsFrom');
+            currentUser = store.remove('bulkCount');
+            currentUser = store.remove('ldapAuth');
+            currentUser = store.remove('sessionUniqueId');
+            currentUser = store.remove('bankKey');
+            currentUser = store.remove('recordTotal');
+            currentUser = store.remove('dsplNm');
+            currentUser = store.remove('bankserver');
+            currentUser = store.remove('oldURL');
+        }
+        return currentUser;
+    };
+    service.removeSessionId = function() {
+        let sessionUniqueId= store.remove('sessionUniqueId');
+        return sessionUniqueId;
+    };
+    service.removeParentAppId = function() {
+        let parentAppId= store.remove('parentAppId');
+        return parentAppId;
+    };
+    service.removeBankIndx = function() {
+        store.remove('bankIndx');
+        return bankIndx;
+    };    
+    service.removeParentAppCd = function() {
+        let parentAppCd= store.remove('parentAppCd');
+        return parentAppCd;
+    };
+    service.removeBankAppId = function() {
+        let bankAppId= store.remove('bankId');
+        return bankAppId;
+    };
+    service.removeFilterAppend = function(filterappendname) {
+        let filterappendname1= store.remove(filterappendname);
+        return filterappendname1;
+    };
+     service.removebankKey = function() {
+        let bankkey= store.remove('bankKey');
+        return bankkey;
+    };
+    service.removemakerCheckerCount = function() {
+        let makerCheckerCount= store.remove('makerCheckerCount');
+        return makerCheckerCount;
+    };
+    service.setAuthAccessJson = function(authAccessJson) {
+        store.set('access', authAccessJson);
+        return authAccessJson;
+    };
+    service.getAuthAccessJson = function() {
+        let authAccessJson= store.get('authAccessJson');
+        return authAccessJson;
+    };
+    service.setAuthMkrCkrJson = function(authMkrCkrJson) {
+        store.set('isMkrCkrEnb', authMkrCkrJson);
+        return authMkrCkrJson;
+    };
+    service.getAuthMkrCkrJson = function() {
+        let authMkrCkrJson= store.get('authMkrCkrJson');
+        return authMkrCkrJson;
+    };
+    service.setLastLoginTime = function(lastLoginTime) {
+        store.set('lastLoginTime', lastLoginTime);
+        return lastLoginTime;
+    };
+    service.getLastLoginTime = function() {
+        let lastLoginTime= store.get('lastLoginTime');
+        return lastLoginTime;
+    };
+    service.removeLastLoginTime = function() {
+        let lastLoginTime= store.remove('lastLoginTime');
+        return lastLoginTime;
+    };
+    service.removeWorkingHrsTo = function() {
+        let workingHrsTo= store.remove('workingHrsTo');
+        return workingHrsTo;
+    };
+    service.removeWorkingHrsFrom = function() {
+        let workingHrsFrom= store.remove('workingHrsFrom');
+        return workingHrsFrom;
+    };
+    service.removeBulkCount = function() {
+        let bulkCount= store.remove('bulkCount');
+        return bulkCount;
+    };
+    service.removerecordTotal = function() {
+        let recordTotal= store.remove('recordTotal');
+        return recordTotal;
+    };
+    service.removeparentAplCd = function() {
+        let parentAplCd= store.remove('parentAplCd');
+        return parentAplCd;
+    };    
+    service.setBankKey = function(bnkKey) {
+        bankKey = bnkKey;
+        store.set('bnkKey', bnkKey);
+        store.set('bankId', bankkey);
+        return bankKey;
+    };
+    service.getBankKey = function() {
+            bankKey = store.get('bnkKey');
+        return bankKey;
+    };
+    service.getAccessAuth = function(categoryName, functionName) {
+        let accessJson= store.get('access');
+        try {
+            if (accessJson && accessJson[categoryName] && accessJson[categoryName][functionName] == '1') {
+                return true;
+            } else if (categoryName === 'SYS_ERR_LOG' && accessJson && accessJson['Database_Error_Log'] && accessJson['Database_Error_Log'][functionName] == '1') {
+                return true;
+            } else if (categoryName === 'Database_Error_Log' && accessJson && accessJson['SYS_ERR_LOG'] && accessJson['SYS_ERR_LOG'][functionName] == '1') {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (err) {
+            return false;
+        }
+    };
+    service.getSystemSetupAccessAuth = function(categoryName, functionName) {
+    	 let accessJson1= store.get('access');
+    	 let retrnFlag= true;
+        try {
+				if(accessJson1['Role']['list'] =='0'  && accessJson1['Role_Access']['list'] =='0' && accessJson1['User']['list'] =='0'
+						&& accessJson1['User_Department']['list'] =='0' && accessJson1['User_Role']['list'] =='0'
+						&& accessJson1['User_access']['list'] =='0' && accessJson1['Maker_Checker']['list'] =='0') 
+						{
+						retrnFlag = false;
+						}
+				else
+					{
+					retrnFlag = true;
+					}
+				return retrnFlag;
+        } catch (err) {
+            return false;
+        }
+    };
+    service.getAplDashboardAccessAuth = function() {
+	 let retrnFlag= true;
+    try {
+				retrnFlag = true;
+			return retrnFlag;
+    } catch (err) {
+        return false;
+    }
+};
+       service.removeAccessAuth = function() {
+       let access= store.remove('access');
+        return access;
+    };
+    service.getMkrCkrAuth = function(categoryName, functionName) {
+        let mkrCkrJson= store.get('isMkrCkrEnb');
+        try {
+            if (mkrCkrJson[categoryName][functionName] == '1') {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (err) {
+            return false;
+        }
+    };
+       service.removeMkrCkrAuth = function() {
+       let mkrCkr= store.remove('isMkrCkrEnb');
+        return mkrCkr;
+    };
+    service.checkLogin = function() {
+    	$rootScope.successMessagebool = false;
+    	$rootScope.errorMessagebool = false;
+    	$rootScope.$on('$locationChangeStart', function (event, current, previous) {
+            	localStorage.setItem('oldURL',previous);
+    });
+        let currUser= currentUser = store.get('userId');
+        if (!currUser) {
+        	$location.search({});
+            $location.path("/login");
+        } 
+    };
+    service.checkJwtToken = function(data) {
+        try {
+            let tokenStatus= data.status;
+            let tokenMsg= data.data.errorParam.errorCode;
+            if (tokenStatus === '-981' || tokenMsg === 'INVALID TOKEN') {
+                store.remove('userId');
+                store.remove('access');
+                store.remove('isMkrCkrEnb');
+                store.remove('authToken');
+                store.remove('parentAppId');
+                store.remove('bankIndx');
+                store.remove('bnkKey');
+                store.remove('bankId');
+                store.remove('makerCheckerCount');
+                store.remove('lastLoginTime');
+                store.remove('parentAppCd');
+                store.remove('workingHrsTo');
+                store.remove('workingHrsFrom');
+                store.remove('bulkCount');
+                store.remove('ldapAuth');
+                store.remove('sessionUniqueId');
+                store.remove('recordTotal');
+                store.remove('bankserver');
+                store.remove('oldURL');
+                store.remove('dsplNm');
+                $location.path("/login");
+            }
+        } catch (exception) {
+        }
+    };
+}
+function APIInterceptor($rootScope, authService, $injector, $q) {
+    // Share simultaneous bootstrap requests. Never reuse a token across login/logout.
+    let pendingToken;
+    function protectWrite(config) {
+        if (/^(GET|HEAD|OPTIONS|TRACE)$/i.test(config.method)) return config;
+        const root = new URL(api_url, document.baseURI);
+        const target = new URL(config.url, document.baseURI);
+        const prefix = root.pathname.replace(/\/+$/, '');
+        if (root.origin !== window.location.origin || target.origin !== root.origin ||
+            (target.pathname !== prefix && !target.pathname.startsWith(prefix + '/'))) {
+            return $q.reject(new Error('Write outside configured same-origin PMA API'));
+        }
+        if (!pendingToken) {
+            pendingToken = $injector.get('$http').get(root.origin + prefix + '/login/csrf', {
+                cache: false, withCredentials: true
+            }).then(function (response) {
+                const token = response && response.data && response.data.token;
+                if (!response || response.status !== 200 || typeof token !== 'string' || !token.trim()) {
+                    throw new Error('PMA CSRF token unavailable');
+                }
+                return token;
+            }).finally(function () { pendingToken = null; });
+        }
+        return pendingToken.then(function (token) {
+            config.headers['X-CSRF-TOKEN'] = token;
+            return config;
+        });
+    }
+    let service= this;
+    service.request = function (config) {
+        let currentUser= authService.getCurrentUser();
+        let bankKey= authService.getbankKey();
+        let aplId= authService.getParentAppId();
+        let bankId= authService.getBankId();
+        let areaId= authService.getAreaId();
+        let areaNm= authService.getAreaNm();
+        if(aplId===null){
+        	aplId='';
+        }
+      if(bankId===null){
+          bankId='';
+      }
+       if(bankKey===null){
+          bankKey='';
+      }
+       if(currentUser===null){
+    	   currentUser='';
+       }
+        if (currentUser) {
+			config.withCredentials = true;
+			config.headers.userId = currentUser;
+			config.headers.aplId = aplId;
+			config.headers.bankKey = bankKey;
+			config.headers.bankId = bankId;
+			config.headers.areaId = areaId;
+			config.headers.areaNm = areaNm;
+			//config.headers.authToken = authService.getAuthToken();
+        }
+        return protectWrite(config);
+    };
+    service.responseError = function(response) {
+        if (response.status === 401) {
+            $rootScope.$broadcast('unauthorized');
+        }
+        if(response.status === 402){
+			window.location.href = '#/login';
+		}
+        return response;
+    };
+}
+function loginService($http) {
+    let service= this;
+    service.login = function (formData) {
+        return $http({
+            url: user_login,
+            method: 'post',
+            transformRequest: angular.identity,
+            headers: {'Content-Type': undefined},
+            data: formData,
+        }).then(function(data) {
+            if (data.data.status.code == 200) {
+                return data;
+            }
+        });
+    };
+}
+function licenseService($http,$rootScope,$uibModal) {
+	let service= this;
+	service.licenseChkService = function () {
+		return $.ajax({
+	        url: loginlicenseInfo_infoLicence,
+	        type: "GET",
+	        async: false,
+	        success: function(response){
+	        	$rootScope.licencealreadyExpired = response.alreadyExpired;
+		    	$rootScope.licenceexpiring = false;
+		    	$rootScope.licenceprdName = response.prdName;
+		    	$rootScope.licenceexpiryDate = response.expiryDate;
+		    	$rootScope.licencekey = "";
+		    	$rootScope.licenceDays = response.days;
+		    	$rootScope.licenceModel = response.licenceModel;
+	        	if(response){
+		    		if(!response.status){
+		    			$rootScope.modal = $uibModal.open({
+		    			templateUrl : "views/licenseExpired.html",
+		    			 backdrop: 'static',
+		    			});
+		    		}
+		    	}
+	        },
+	        error: function(XMLHttpRequest) {
+	        	return false;
+	        }
+	    });
+	};
+	service.licenseDataService = function() {
+		return $.ajax({
+	        url: loginlicenseInfo_infoLicence,
+	        type: "GET",
+	        async: false,
+	        success: function(response){
+	        	$rootScope.licencealreadyExpired = response.alreadyExpired;
+		    	$rootScope.licenceexpiring = false;
+		    	$rootScope.licenceprdName = response.prdName;
+		    	$rootScope.licenceexpiryDate = response.expiryDate;
+		    	$rootScope.licencekey = "";
+		    	$rootScope.licenceDays = response.days;
+		    	$rootScope.licenceModel = response.licenceModel;
+	        },
+	        error: function(XMLHttpRequest) {
+	        	return false;
+	        }
+	    });
+	};
+	 $rootScope.close = function() {
+    	$rootScope.modal.dismiss();
+        $rootScope.loadingDemo = false;
+        return false;
+    }
+}
+angular
+        .module(APP_MODULE)
+        .service('authService', authService)
+        .service('APIInterceptor', APIInterceptor)
+        .service('loginService', loginService)
+        .service('licenseService', licenseService);
